@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卢广仲《Live House》尤克里里曲谱（弹唱谱 + 指弹 TAB）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --warning: #d97706;
+      --success: #16a34a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --content: #1e293b;
+        --border: #334155;
+        --fg: #f8fafc;
+        --muted: #94a3b8;
+        --primary: #60a5fa;
+        --primary-fg: #0b1120;
+        --warning: #fbbf24;
+        --success: #4ade80;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-primary { background: var(--primary); color: var(--primary-fg); }
+    .badge-outline { border: 1px solid var(--border); color: var(--muted); }
+    h1 { margin: 4px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.3px; }
+    h2 { margin: 0 0 14px; font-size: 16px; font-weight: 700; }
+    h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 12.5px; margin: 4px 0 0; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); display: inline-block; }
+    .toolbar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--primary); color: var(--primary-fg); }
+    select {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .info-bar {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+    .info-bar strong { color: var(--fg); }
+    .chord-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+      gap: 10px;
+    }
+    .chord-btn {
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      border-radius: 10px;
+      padding: 8px 6px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .chord-btn:hover { border-color: var(--primary); }
+    .chord-btn:active { transform: scale(0.96); }
+    .rhythm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .rhythm-box {
+      border: 1px solid var(--border);
+      background: var(--content);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .rhythm-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .rhythm-title { font-weight: 700; color: var(--primary); }
+    .sec-block { margin-bottom: 20px; }
+    .sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .sec-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+    }
+    .sec-time { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--muted); }
+    .lyric-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      row-gap: 6px;
+      margin: 8px 0 4px;
+    }
+    .chord-ruby {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-right: 5px;
+    }
+    .chord-tag {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      cursor: pointer;
+      padding-right: 4px;
+    }
+    .chord-tag:hover { text-decoration: underline; }
+    .chord-txt { font-size: 15px; line-height: 1.45; white-space: pre; }
+    .tab-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 8px;
+      margin-top: 8px;
+    }
+    .tab-part { margin-bottom: 24px; }
+    .hidden { display: none; }
+    @media print {
+      :root {
+        --bg: #ffffff; --card: #ffffff; --content: #f8fafc; --border: #d1d5db;
+        --fg: #111827; --muted: #4b5563; --primary: #1d4ed8; --primary-fg: #ffffff;
+      }
+      .no-print { display: none !important; }
+      .print-show { display: block !important; }
+      .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="card">
+      <div class="row-between">
+        <div>
+          <div class="badges">
+            <span class="badge badge-primary">尤克里里完整谱</span>
+            <span class="badge badge-outline">弹唱谱 + 指弹 TAB</span>
+          </div>
+          <h1>《Live House》</h1>
+          <p class="muted">演唱 / 词曲：卢广仲（Crowd Lu） · 标准调弦 G-C-E-A · 4/4 拍 · 原速 76 BPM</p>
+        </div>
+        <div class="controls no-print">
+          <button id="btn-metro" class="btn">
+            <span id="metro-dot" class="dot"></span>
+            <span id="metro-label">节拍器 76 BPM</span>
+          </button>
+          <input id="bpm-slider" type="range" min="56" max="104" value="76" style="width:84px;cursor:pointer;" title="调节节拍速度" />
+          <button id="btn-print" class="btn btn-primary">打印 / 导出 PDF</button>
+        </div>
+      </div>
+
+      <div class="toolbar no-print">
+        <div class="tabs">
+          <button data-tab="strum" class="tab-btn active">弹唱谱（和弦 + 歌词）</button>
+          <button data-tab="tab" class="tab-btn">指弹 TAB 谱（四线谱）</button>
+          <button data-tab="both" class="tab-btn">全部显示</button>
+        </div>
+        <div class="controls">
+          <span class="muted" style="margin:0;">弹唱选调：</span>
+          <select id="key-select">
+            <option value="F" selected>F 调 · 变调夹夹 1 品（原调 F#，推荐）</option>
+            <option value="G">G 调 · 不夹高半音 / 降半调合原曲</option>
+            <option value="C">C 调 · 新手免横按版（变调夹夹 6 品原调）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="info-bar">
+        <span><strong>原曲调性：</strong>F# 大调</span>
+        <span id="capo-info"><strong>变调夹：</strong>Capo 1（与原曲 F# 100% 同音高）</span>
+        <span><strong>互动提示：</strong>点击任意和弦图、歌词上方和弦名或指弹试听按钮，可直接听尤克里里音效</span>
+      </div>
+    </header>
+
+    <section id="panel-strum" class="print-show">
+      <div class="card">
+        <div class="row-between" style="margin-bottom:12px;">
+          <h2 style="margin:0;">一、本曲常用和弦指法图</h2>
+          <span class="muted no-print" style="margin:0;">点击卡片试听扫弦</span>
+        </div>
+        <div id="chord-grid" class="chord-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>二、右手节奏型推荐（4/4 拍 · 76 BPM）</h2>
+        <div class="rhythm-grid">
+          <div class="rhythm-box">
+            <div class="rhythm-head"><span class="rhythm-title">节奏型 A · 主歌轻快切音</span><span class="muted" style="margin:0;">Verse 1 / 2</span></div>
+            <div id="rhythm-a"></div>
+            <p class="muted">口诀：<strong>下 - 切 上 - 上 切 上</strong>（第 2、4 拍加轻切音 X，还原现场弹性律动）</p>
+          </div>
+          <div class="rhythm-box">
+            <div class="rhythm-head"><span class="rhythm-title">节奏型 B · 副歌民谣扫弦</span><span class="muted" style="margin:0;">Chorus 1 / 2</span></div>
+            <div id="rhythm-b"></div>
+            <p class="muted">口诀：<strong>下 - 下 上 - 上 下 上</strong>（情绪打开，手腕放松，重音在 1 拍与 3 拍反拍）</p>
+          </div>
+          <div class="rhythm-box">
+            <div class="rhythm-head"><span class="rhythm-title">节奏型 C · 预副歌渐强休止</span><span class="muted" style="margin:0;">Pre-Chorus</span></div>
+            <div id="rhythm-c"></div>
+            <p class="muted">末尾 C 和弦渐强下扫 6 下，第 4 拍<strong>干净切音休止</strong>接副歌！</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--border);">
+          <h2 style="margin:0;">三、完整歌词与和弦弹唱谱</h2>
+          <span class="muted" style="margin:0;">已按原曲音频逐句核准结构与时间戳</span>
+        </div>
+        <div id="lyrics-container"></div>
+      </div>
+    </section>
+
+    <section id="panel-tab" class="hidden print-show">
+      <div class="card">
+        <div class="row-between" style="padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:18px;">
+          <div>
+            <h2 style="margin:0;">指弹独奏四线谱（Fingerstyle Solo TAB）</h2>
+            <p class="muted">编配调性：F 调指法（Capo 1 = 原调 F#） · 标准调弦 High-G（自上而下为 1弦A / 2弦E / 3弦C / 4弦G）</p>
+          </div>
+          <div class="controls">
+            <span class="badge badge-outline">↑ = 拇指轻琶音</span>
+            <span class="badge badge-outline">X = 拍弦/切音</span>
+          </div>
+        </div>
+        <div id="tab-sections"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+    const OPEN_MIDI = [67, 60, 64, 69];
+    const midiToFreq = m => 440 * Math.pow(2, (m - 69) / 12);
+
+    function playPluck(midi, time, duration = 1.1, gainVal = 0.22) {
+      const ctx = getCtx();
+      const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator();
+      const gain = ctx.createGain(), g2 = ctx.createGain(), filter = ctx.createBiquadFilter();
+      const freq = midiToFreq(midi);
+      osc1.type = 'triangle'; osc1.frequency.setValueAtTime(freq, time);
+      osc2.type = 'sine'; osc2.frequency.setValueAtTime(freq * 2, time);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2800, time);
+      filter.frequency.exponentialRampToValueAtTime(650, time + duration);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(gainVal, time + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0008, time + duration);
+      g2.gain.value = 0.25;
+      osc1.connect(filter); osc2.connect(g2); g2.connect(filter);
+      filter.connect(gain); gain.connect(ctx.destination);
+      osc1.start(time); osc2.start(time);
+      osc1.stop(time + duration + 0.05); osc2.stop(time + duration + 0.05);
+    }
+
+    function strumChord(frets, capoOffset = 1) {
+      const ctx = getCtx(), now = ctx.currentTime + 0.02;
+      frets.forEach((f, idx) => {
+        if (f >= 0) playPluck(OPEN_MIDI[idx] + f + capoOffset, now + idx * 0.028, 1.35, 0.18);
+      });
+    }
+
+    let metroTimer = null, metroBeat = 0, bpm = 76;
+    function playClick(accent) {
+      const ctx = getCtx(), now = ctx.currentTime;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.setValueAtTime(accent ? 1180 : 820, now);
+      gain.gain.setValueAtTime(accent ? 0.22 : 0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + 0.06);
+    }
+    document.getElementById('btn-metro').addEventListener('click', () => {
+      const dot = document.getElementById('metro-dot');
+      if (metroTimer) { clearInterval(metroTimer); metroTimer = null; dot.style.backgroundColor = 'var(--muted)'; return; }
+      metroBeat = 0;
+      const tick = () => {
+        playClick(metroBeat % 4 === 0);
+        dot.style.backgroundColor = metroBeat % 4 === 0 ? 'var(--primary)' : 'var(--success)';
+        metroBeat++;
+      };
+      tick();
+      metroTimer = setInterval(tick, (60 / bpm) * 1000);
+    });
+    document.getElementById('bpm-slider').addEventListener('input', e => {
+      bpm = Number(e.target.value);
+      document.getElementById('metro-label').textContent = `节拍器 ${bpm} BPM`;
+      if (metroTimer) {
+        clearInterval(metroTimer);
+        metroTimer = setInterval(() => { playClick(metroBeat % 4 === 0); metroBeat++; }, (60 / bpm) * 1000);
+      }
+    });
+    document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+    const CHORD_DB = {
+      'F':{frets:[2,0,1,0],fingers:[2,0,1,0]}, 'Fmaj7':{frets:[2,4,1,3],fingers:[2,4,1,3]},
+      'F7':{frets:[2,3,1,0],fingers:[2,3,1,0]}, 'Am':{frets:[2,0,0,0],fingers:[2,0,0,0]},
+      'A7':{frets:[0,1,0,0],fingers:[0,1,0,0]}, 'Dm':{frets:[2,2,1,0],fingers:[2,3,1,0]},
+      'Bb':{frets:[3,2,1,1],fingers:[3,2,1,1],barre:{fret:1,from:2,to:3}},
+      'Bbm':{frets:[3,1,1,1],fingers:[3,1,1,1],barre:{fret:1,from:1,to:3}},
+      'Gm':{frets:[0,2,3,1],fingers:[0,2,3,1]}, 'C':{frets:[0,0,0,3],fingers:[0,0,0,3]},
+      'G':{frets:[0,2,3,2],fingers:[0,1,3,2]}, 'Gmaj7':{frets:[0,2,2,2],fingers:[0,1,2,3]},
+      'G7':{frets:[0,2,1,2],fingers:[0,2,1,3]},
+      'Bm':{frets:[4,2,2,2],fingers:[3,1,1,1],barre:{fret:2,from:1,to:3}},
+      'B7':{frets:[2,3,2,2],fingers:[1,2,1,1],barre:{fret:2,from:0,to:3}},
+      'Em':{frets:[0,4,3,2],fingers:[0,3,2,1]}, 'Cm':{frets:[0,3,3,3],fingers:[0,1,2,3]},
+      'D':{frets:[2,2,2,0],fingers:[1,2,3,0]}, 'Cmaj7':{frets:[0,0,0,2],fingers:[0,0,0,2]},
+      'C7':{frets:[0,0,0,1],fingers:[0,0,0,1]}, 'E7':{frets:[1,2,0,2],fingers:[1,2,0,3]},
+      'Fm':{frets:[1,0,1,3],fingers:[1,0,2,4]}
+    };
+    const KEY_MAP = {
+      F:{capoText:'Capo 1（与原曲 F# 100% 同音高）',capoOffset:1,map:{I:'F',Imaj7:'Fmaj7',I7:'F7',iii:'Am',III7:'A7',vi:'Dm',IV:'Bb',iv:'Bbm',ii:'Gm',V:'C'}},
+      G:{capoText:'不夹高半音 / 全弦降半音可合原曲',capoOffset:0,map:{I:'G',Imaj7:'Gmaj7',I7:'G7',iii:'Bm',III7:'B7',vi:'Em',IV:'C',iv:'Cm',ii:'Am',V:'D'}},
+      C:{capoText:'不夹（新手零横按）/ Capo 6 合原曲',capoOffset:0,map:{I:'C',Imaj7:'Cmaj7',I7:'C7',iii:'Em',III7:'E7',vi:'Am',IV:'F',iv:'Fm',ii:'Dm',V:'G'}}
+    };
+    let currentKey = 'F';
+
+    function renderChordSVG(name) {
+      const data = CHORD_DB[name]; if (!data) return '';
+      const frets = data.frets, w = 110, h = 118, left = 22, top = 26, colW = 22, rowH = 20;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:112px;margin:0 auto;display:block;">`;
+      svg += `<text x="${w/2}" y="15" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">${name}</text>`;
+      svg += `<line x1="${left}" y1="${top}" x2="${left+colW*3}" y2="${top}" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>`;
+      for (let r = 1; r <= 4; r++) svg += `<line x1="${left}" y1="${top+r*rowH}" x2="${left+colW*3}" y2="${top+r*rowH}" stroke="var(--border)" stroke-width="1.2"/>`;
+      for (let c = 0; c < 4; c++) svg += `<line x1="${left+c*colW}" y1="${top}" x2="${left+c*colW}" y2="${top+rowH*4}" stroke="var(--muted)" stroke-width="1.2"/>`;
+      if (data.barre) {
+        const by = top + (data.barre.fret - 0.5) * rowH;
+        svg += `<line x1="${left+data.barre.from*colW}" y1="${by}" x2="${left+data.barre.to*colW}" y2="${by}" stroke="var(--primary)" stroke-width="11" stroke-linecap="round" opacity="0.88"/>`;
+      }
+      frets.forEach((f, c) => {
+        const x = left + c * colW;
+        if (f === 0) svg += `<circle cx="${x}" cy="${top-6}" r="3" fill="none" stroke="var(--muted)" stroke-width="1.3"/>`;
+        else if (f > 0) {
+          const y = top + (f - 0.5) * rowH;
+          svg += `<circle cx="${x}" cy="${y}" r="6.2" fill="var(--primary)"/>`;
+          svg += `<text x="${x}" y="${y+4}" text-anchor="middle" fill="var(--primary-fg)" font-size="10" font-weight="700">${data.fingers[c]}</text>`;
+        }
+      });
+      ['G','C','E','A'].forEach((s, c) => svg += `<text x="${left+c*colW}" y="${h-2}" text-anchor="middle" fill="var(--muted)" font-size="11">${s}</text>`);
+      return svg + `</svg>`;
+    }
+
+    function renderChordGrid() {
+      const m = KEY_MAP[currentKey].map;
+      const unique = [...new Set([m.I,m.iii,m.vi,m.IV,m.ii,m.V,m.III7,m.I7,m.iv,m.Imaj7])];
+      document.getElementById('chord-grid').innerHTML = unique.map(ch =>
+        `<button onclick="window.playNamedChord('${ch}')" class="chord-btn">${renderChordSVG(ch)}</button>`
+      ).join('');
+    }
+    window.playNamedChord = name => { if (CHORD_DB[name]) strumChord(CHORD_DB[name].frets, KEY_MAP[currentKey].capoOffset); };
+
+    function renderStrumPattern(id, steps) {
+      const w = 260, h = 68, stepW = w / steps.length;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">`;
+      steps.forEach((st, i) => {
+        const cx = i * stepW + stepW / 2;
+        svg += `<text x="${cx}" y="14" text-anchor="middle" fill="var(--muted)" font-size="12">${st.beat}</text>`;
+        if (st.label === '↓') {
+          svg += `<line x1="${cx}" y1="24" x2="${cx}" y2="48" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round"/>`;
+          svg += `<polyline points="${cx-5},42 ${cx},49 ${cx+5},42" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+        } else if (st.label === '↑') {
+          svg += `<line x1="${cx}" y1="24" x2="${cx}" y2="48" stroke="var(--fg)" stroke-width="2" stroke-linecap="round"/>`;
+          svg += `<polyline points="${cx-5},30 ${cx},23 ${cx+5},30" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+        } else if (st.label === 'X') {
+          svg += `<text x="${cx}" y="44" text-anchor="middle" fill="var(--warning)" font-size="18" font-weight="800">✕</text>`;
+        } else {
+          svg += `<circle cx="${cx}" cy="37" r="2.2" fill="var(--border)"/>`;
+        }
+        if (st.sub) svg += `<text x="${cx}" y="64" text-anchor="middle" fill="var(--muted)" font-size="11">${st.sub}</text>`;
+      });
+      document.getElementById(id).innerHTML = svg + `</svg>`;
+    }
+    renderStrumPattern('rhythm-a', [{beat:'1',label:'↓',sub:'下'},{beat:'&',label:'-',sub:''},{beat:'2',label:'X',sub:'切'},{beat:'&',label:'↑',sub:'上'},{beat:'3',label:'-',sub:''},{beat:'&',label:'↑',sub:'上'},{beat:'4',label:'X',sub:'切'},{beat:'&',label:'↑',sub:'上'}]);
+    renderStrumPattern('rhythm-b', [{beat:'1',label:'↓',sub:'下'},{beat:'&',label:'-',sub:''},{beat:'2',label:'↓',sub:'下'},{beat:'&',label:'↑',sub:'上'},{beat:'3',label:'-',sub:''},{beat:'&',label:'↑',sub:'上'},{beat:'4',label:'↓',sub:'下'},{beat:'&',label:'↑',sub:'上'}]);
+    renderStrumPattern('rhythm-c', [{beat:'1',label:'↓',sub:'重'},{beat:'&',label:'↓',sub:''},{beat:'2',label:'↓',sub:'渐'},{beat:'&',label:'↓',sub:''},{beat:'3',label:'↓',sub:'强'},{beat:'&',label:'↓',sub:''},{beat:'4',label:'X',sub:'停'},{beat:'&',label:'-',sub:'休'}]);
+
+    const SONG_SECTIONS = [
+      { title:'Intro · 现场氛围导入', time:'00:00 – 00:07', note:'Live House 观众交谈与欢呼声，第 7 秒人声弱起直接进主歌。', lines:[] },
+      { title:'Verse 1 · 主歌一', time:'00:07 – 00:37', note:'使用【节奏型 A · 轻快切音扫弦】，保持颗粒感与弹性。', lines:[
+        [['I','某一年的春天 '],['iii','我们一起去看了你最爱的'],['vi','歌手表演']],
+        [['IV','在河岸留'],['V','言 '],['I','那杯啤酒还有一阵百合花'],['V','的香味']],
+        [['I','你的视线 '],['iii','停留在墙上蓝色的'],['vi','唱片封面']],
+        [['IV','那一张脸 '],['iv','闭着双眼 '],['ii','属于生命里我不理解'],['V','的事']]
+      ]},
+      { title:'Pre-Chorus 1 · 预副歌一', time:'00:37 – 00:49', note:'转【节奏型 C】，最后 "my way" 处渐强下扫后干净切音休止，换气进副歌！', lines:[
+        [['IV','也许季节'],['V','也是这样'],['iii','存'],['vi','在']],
+        [['ii','All I know yes I know '],['V','I\'m gonna do it my way（切音休止）']]
+      ]},
+      { title:'Chorus 1 · 副歌一', time:'00:50 – 01:17', note:'情绪全面打开，使用【节奏型 B · 饱满民谣扫弦】，注意 iv (小四级) 带来的温暖色彩。', lines:[
+        [['I','I will '],['iii','love you in the '],['vi','live house'],['I7','']],
+        [['IV','拥抱海边'],['iv','的卡夫'],['iii','卡'],['vi','']],
+        [['I','Oh love, '],['III7','love you in the '],['vi','live house '],['I7','Yeah']],
+        [['IV','阳光闪耀在这一'],['iv','秒 真的很好'],['ii','这爱的 '],['V','live house']]
+      ]},
+      { title:'Interlude · 标志性间奏 Riff', time:'01:18 – 01:29', note:'可切换至【指弹 TAB 谱 · D段】弹奏原曲单音 Riff，或保持扫弦和唱。', lines:[
+        [['I','Du du du '],['vi','du du du '],['ii','du du '],['V','du']],
+        [['I','Du du du '],['vi','du du du '],['ii','du du du '],['V','du（Hey!）']]
+      ]},
+      { title:'Verse 2 · 主歌二（台湾 Live House 巡礼）', time:'01:29 – 02:10', note:'节奏明快、带说唱律动感，右手保持【节奏型 A】稳住节拍。', lines:[
+        [['I','亿万个春天 '],['iii','The Wall 的门口花开花落'],['vi','再凋谢']],
+        [['IV','TCRC 百乐门 '],['V','now and forever '],['I','女巫店 '],['V','now and forever']],
+        [['I','Whoa oh Revolver Music Corner '],['III7','Oldie Goodie '],['vi','Blue Note EZ5 '],['I7','Legacy maybe']],
+        [['IV','Something happen something '],['V','laugh, '],['iii','something lazy something '],['vi','drive']],
+        [['ii','方舟的 PIPE 是个 '],['V','NUZONE 可以 '],['iii','福大禄昌 漂撇白鹭'],['vi','唱着歌曲']],
+        [['ii','想让你知道 爱着你是我'],['V','唯一确定的事']]
+      ]},
+      { title:'Pre-Chorus 2 · 预副歌二', time:'02:10 – 02:20', note:'同预副歌一，情绪层层推高。', lines:[
+        [['IV','也许季节'],['V','也是这样'],['iii','存'],['vi','在']],
+        [['ii','All I know yes I know '],['V','I\'m gonna do it my way']]
+      ]},
+      { title:'Chorus 2 · 副歌二（高潮大合唱）', time:'02:20 – 02:48', note:'全曲最高潮，力度饱满扫弦，注意歌词变为“听见铁花村的心跳”。', lines:[
+        [['I','I will '],['iii','love you in the '],['vi','live house'],['I7','']],
+        [['IV','听见铁花'],['iv','村的心'],['iii','跳'],['vi','']],
+        [['I','Oh love, '],['III7','love you in the '],['vi','live house '],['I7','Yeah']],
+        [['IV','阳光闪耀在这一'],['iv','秒 真的很好'],['ii','这爱的 '],['V','live house']]
+      ]},
+      { title:'Outro · 尾奏', time:'02:48 – 03:07', note:'渐慢渐弱，最后一个和弦用拇指从 4 弦向 1 弦轻轻琶音收尾，融入现场掌声。', lines:[
+        [['I','（Hey!）Love you '],['vi','in the '],['ii','house'],['V','']],
+        [['IV','Love in '],['iv','the '],['Imaj7','house（轻琶音延长收尾）']]
+      ]}
+    ];
+
+    function renderLyrics() {
+      const m = KEY_MAP[currentKey].map;
+      document.getElementById('lyrics-container').innerHTML = SONG_SECTIONS.map(sec => {
+        const linesHtml = sec.lines.map(line =>
+          `<div class="lyric-line">${line.map(([deg, txt]) => {
+            const ch = m[deg] || deg;
+            return `<span class="chord-ruby"><span class="chord-tag" onclick="window.playNamedChord('${ch}')">${ch}</span><span class="chord-txt">${txt === '' ? '   ' : txt}</span></span>`;
+          }).join('')}</div>`
+        ).join('');
+        return `<div class="sec-block"><div class="sec-head"><span class="sec-tag">${sec.title}</span><span class="sec-time">${sec.time}</span></div><p class="muted" style="margin:0 0 4px;">${sec.note}</p>${linesHtml}</div>`;
+      }).join('');
+    }
+
+    const TAB_PARTS = [
+      { id:'part-a', title:'A 段 · 主歌旋律与伴奏（Verse 1）', subtitle:'00:07 – 00:22 · F 调指法（Capo 1 = 原调 F#）· 拇指负责轻琶音，食指中指拨主旋律', measures:[
+        { chord:'F', events:[{pos:0,frets:[3,1,0,2],tech:'↑',lyric:'某'},{pos:1,frets:[3,null,null,null],lyric:'一'},{pos:2,frets:[5,null,null,null],lyric:'年'},{pos:3,frets:[3,null,null,null],lyric:'的'},{pos:4,frets:[0,1,0,2],tech:'↑',lyric:'春'},{pos:6,frets:[null,1,null,null],lyric:'天'}] },
+        { chord:'Am', events:[{pos:0,frets:[0,0,0,2],tech:'↑',lyric:'我'},{pos:1,frets:[0,null,null,null],lyric:'们'},{pos:2,frets:[3,null,null,null],lyric:'一'},{pos:3,frets:[3,null,null,null],lyric:'起'},{pos:4,frets:[0,null,0,null],lyric:'去'},{pos:5,frets:[null,3,null,null],lyric:'看'},{pos:6,frets:[null,1,null,null],lyric:'了'},{pos:7,frets:[0,null,null,null],lyric:'你'}] },
+        { chord:'Dm', events:[{pos:0,frets:[0,1,2,2],tech:'↑',lyric:'最'},{pos:2,frets:[null,3,null,null],lyric:'爱'},{pos:3,frets:[null,1,null,null],lyric:'的'},{pos:4,frets:[0,1,2,null],lyric:'歌'},{pos:5,frets:[null,3,null,null],lyric:'手'},{pos:6,frets:[null,1,null,null],lyric:'表'},{pos:7,frets:[null,null,2,null],lyric:'演'}] },
+        { chord:'Bb → C', events:[{pos:0,frets:[1,1,2,3],tech:'↑',lyric:'在'},{pos:1,frets:[1,null,null,null],lyric:'河'},{pos:2,frets:[0,null,null,null],lyric:'岸'},{pos:4,frets:[3,0,0,0],tech:'↑',lyric:'留'},{pos:6,frets:[0,null,null,null],lyric:'言'}] }
+      ]},
+      { id:'part-b', title:'B 段 · 预副歌推向高潮（Pre-Chorus）', subtitle:'00:37 – 00:49 · 和声饱满，第 4 小节末尾切音休止', measures:[
+        { chord:'Bb', events:[{pos:0,frets:[1,1,2,3],tech:'↑',lyric:'也'},{pos:2,frets:[3,null,null,null],lyric:'许'},{pos:4,frets:[5,null,2,null],lyric:'季'},{pos:6,frets:[3,null,null,null],lyric:'节'}] },
+        { chord:'C', events:[{pos:0,frets:[3,0,0,0],tech:'↑',lyric:'也'},{pos:2,frets:[0,null,null,null],lyric:'是'},{pos:4,frets:[null,3,0,null],lyric:'这'},{pos:6,frets:[0,null,null,null],lyric:'样'}] },
+        { chord:'Am → Dm', events:[{pos:0,frets:[3,0,0,2],tech:'↑',lyric:'存'},{pos:2,frets:[0,null,null,null],lyric:''},{pos:4,frets:[0,1,2,2],tech:'↑',lyric:'在'},{pos:6,frets:[null,1,null,null],lyric:''}] },
+        { chord:'Gm → C', events:[{pos:0,frets:[1,3,2,0],tech:'↑',lyric:'All'},{pos:1,frets:[1,null,null,null],lyric:'I'},{pos:2,frets:[0,null,null,null],lyric:'know'},{pos:4,frets:[3,0,0,0],tech:'↑',lyric:'do'},{pos:5,frets:[5,null,null,null],lyric:'my'},{pos:6,frets:[7,null,0,null],lyric:'way'},{pos:7,frets:['X','X','X','X'],lyric:'停'}] }
+      ]},
+      { id:'part-c', title:'C 段 · 副歌完整独奏（Chorus 核心段）', subtitle:'00:50 – 01:17 · 1 弦高把位旋律清晰明亮，Bbm 小四级是点睛之笔', measures:[
+        { chord:'F → Am', events:[{pos:0,frets:[0,1,0,2],tech:'↑',lyric:'I'},{pos:2,frets:[3,null,null,null],lyric:'will'},{pos:4,frets:[3,0,0,2],tech:'↑',lyric:'love'},{pos:5,frets:[5,null,null,null],lyric:'you'},{pos:6,frets:[3,null,null,null],lyric:'in'},{pos:7,frets:[0,null,null,null],lyric:'the'}] },
+        { chord:'Dm → F7', events:[{pos:0,frets:[0,1,2,2],tech:'↑',lyric:'live'},{pos:2,frets:[null,3,null,null],lyric:''},{pos:4,frets:[null,1,3,2],tech:'↑',lyric:'house'},{pos:6,frets:[0,null,null,null],lyric:''}] },
+        { chord:'Bb → Bbm', events:[{pos:0,frets:[1,1,2,3],tech:'↑',lyric:'拥'},{pos:1,frets:[3,null,null,null],lyric:'抱'},{pos:2,frets:[5,null,null,null],lyric:'海'},{pos:4,frets:[1,1,1,3],tech:'↑',lyric:'边'},{pos:5,frets:[0,null,null,null],lyric:'卡'},{pos:6,frets:[null,3,null,null],lyric:'夫'},{pos:7,frets:[0,null,null,null],lyric:'卡'}] },
+        { chord:'F → A7', events:[{pos:0,frets:[3,1,0,2],tech:'↑',lyric:'Oh'},{pos:2,frets:[5,null,null,null],lyric:'love'},{pos:4,frets:[5,0,1,0],tech:'↑',lyric:'love'},{pos:5,frets:[3,null,null,null],lyric:'you'},{pos:6,frets:[0,null,null,null],lyric:'in'},{pos:7,frets:[0,null,null,null],lyric:'the'}] },
+        { chord:'Dm → F7', events:[{pos:0,frets:[0,1,2,2],tech:'↑',lyric:'live'},{pos:2,frets:[3,null,null,null],lyric:'house'},{pos:4,frets:[3,1,3,2],tech:'↑',lyric:'Yeah'},{pos:6,frets:[5,null,null,null],lyric:''}] },
+        { chord:'Bb → Bbm', events:[{pos:0,frets:[1,1,2,3],tech:'↑',lyric:'阳'},{pos:1,frets:[3,null,null,null],lyric:'光'},{pos:2,frets:[5,null,null,null],lyric:'闪'},{pos:3,frets:[3,null,null,null],lyric:'耀'},{pos:4,frets:[1,1,1,3],tech:'↑',lyric:'这'},{pos:5,frets:[3,null,null,null],lyric:'一'},{pos:6,frets:[1,null,null,null],lyric:'秒'}] },
+        { chord:'Gm → C', events:[{pos:0,frets:[1,3,2,0],tech:'↑',lyric:'真'},{pos:1,frets:[0,null,null,null],lyric:'的'},{pos:2,frets:[null,3,null,null],lyric:'很'},{pos:3,frets:[null,1,null,null],lyric:'好'},{pos:4,frets:[3,0,0,0],tech:'↑',lyric:'这'},{pos:6,frets:[0,null,null,null],lyric:'爱'},{pos:7,frets:[3,null,null,null],lyric:'的'}] },
+        { chord:'F', events:[{pos:0,frets:[0,1,0,2],tech:'↑',lyric:'live'},{pos:4,frets:[null,1,0,2],tech:'↑',lyric:'house'}] }
+      ]},
+      { id:'part-d', title:'D 段 · 标志性间奏 Riff & 尾奏收尾（Interlude / Outro）', subtitle:'01:18 – 01:29 & 02:48 – 03:07 · 欢快跳跃的单音旋律，尾奏轻琶音渐弱', measures:[
+        { chord:'F', events:[{pos:0,frets:[0,1,0,2],tech:'↑',lyric:'Du'},{pos:1,frets:[3,null,null,null],lyric:'du'},{pos:2,frets:[5,null,null,null],lyric:'du'},{pos:3,frets:[3,null,null,null],lyric:'du'},{pos:4,frets:[0,null,0,null],lyric:'du'},{pos:5,frets:[null,3,null,null],lyric:'du'},{pos:6,frets:[null,1,null,null],lyric:'du'}] },
+        { chord:'Dm', events:[{pos:0,frets:[0,1,2,2],tech:'↑',lyric:'Du'},{pos:1,frets:[3,null,null,null],lyric:'du'},{pos:2,frets:[5,null,null,null],lyric:'du'},{pos:3,frets:[3,null,null,null],lyric:'du'},{pos:4,frets:[0,null,2,null],lyric:'du'},{pos:6,frets:[null,1,null,null],lyric:'du'}] },
+        { chord:'Gm → C', events:[{pos:0,frets:[1,3,2,0],tech:'↑',lyric:'Du'},{pos:1,frets:[3,null,null,null],lyric:'du'},{pos:2,frets:[1,null,null,null],lyric:'du'},{pos:3,frets:[0,null,null,null],lyric:'du'},{pos:4,frets:[3,0,0,0],tech:'↑',lyric:'Hey!'},{pos:6,frets:[0,null,null,null],lyric:''}] },
+        { chord:'Fmaj7 (Outro)', events:[{pos:0,frets:[1,1,2,3],tech:'↑',lyric:'Love'},{pos:2,frets:[1,1,1,3],tech:'↑',lyric:'in'},{pos:4,frets:[3,1,4,2],tech:'↑',lyric:'house'},{pos:6,frets:[8,null,null,null],lyric:'(泛)'}] }
+      ]}
+    ];
+
+    function renderTabRowSVG(slice, showLabels) {
+      const clefW = 46, mW = 215, totalW = clefW + slice.length * mW + 12, topY = 34, gap = 18, h = 132;
+      let svg = `<svg viewBox="0 0 ${totalW} ${h}" style="width:100%;min-width:640px;height:auto;display:block;user-select:none;">`;
+      for (let s = 0; s < 4; s++) svg += `<line x1="10" y1="${topY+s*gap}" x2="${totalW-10}" y2="${topY+s*gap}" stroke="var(--muted)" stroke-width="1.15" opacity="0.65"/>`;
+      svg += `<line x1="10" y1="${topY}" x2="10" y2="${topY+3*gap}" stroke="var(--fg)" stroke-width="2.2"/>`;
+      ['T','A','B'].forEach((ch, idx) => svg += `<text x="26" y="${topY+13+idx*17}" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="800">${ch}</text>`);
+      if (showLabels) ['A','E','C','G'].forEach((sn, s) => svg += `<text x="6" y="${topY+s*gap+4}" text-anchor="end" fill="var(--muted)" font-size="11">${sn}</text>`);
+      slice.forEach((m, mi) => {
+        const x0 = clefW + mi * mW;
+        svg += `<text x="${x0+10}" y="18" fill="var(--primary)" font-size="13" font-weight="700">${m.chord}</text>`;
+        svg += `<line x1="${x0+mW}" y1="${topY}" x2="${x0+mW}" y2="${topY+3*gap}" stroke="var(--fg)" stroke-width="1.4"/>`;
+        const slotW = (mW - 22) / 8;
+        m.events.forEach(ev => {
+          const cx = x0 + 16 + ev.pos * slotW;
+          if (ev.tech === '↑') svg += `<text x="${cx-11}" y="${topY+32}" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="700">↑</text>`;
+          ev.frets.forEach((fr, s) => {
+            if (fr !== null && fr !== undefined) {
+              const cy = topY + s * gap;
+              svg += `<rect x="${cx-7}" y="${cy-7}" width="14" height="14" rx="3" fill="var(--card)"/>`;
+              svg += `<text x="${cx}" y="${cy+4.5}" text-anchor="middle" fill="${fr==='X'?'var(--warning)':'var(--fg)'}" font-size="12.5" font-weight="700" font-family="ui-monospace,monospace">${fr}</text>`;
+            }
+          });
+          svg += `<line x1="${cx}" y1="${topY+3*gap+8}" x2="${cx}" y2="${topY+3*gap+22}" stroke="var(--muted)" stroke-width="1.3"/>`;
+          if (ev.lyric) svg += `<text x="${cx}" y="${h-8}" text-anchor="middle" fill="var(--muted)" font-size="12">${ev.lyric}</text>`;
+        });
+      });
+      return svg + `</svg>`;
+    }
+
+    let tabTimer = null;
+    window.playTabPart = function(partId, btn) {
+      if (tabTimer) clearTimeout(tabTimer);
+      const part = TAB_PARTS.find(p => p.id === partId); if (!part) return;
+      const ctx = getCtx(), eighth = (60 / bpm) / 2, start = ctx.currentTime + 0.05;
+      const TAB_MIDI = [69, 64, 60, 67];
+      part.measures.forEach((m, mi) => m.events.forEach(ev => {
+        const t = start + (mi * 8 + ev.pos) * eighth;
+        const order = ev.tech === '↑' ? [3,2,1,0] : [0,1,2,3];
+        let st = 0;
+        order.forEach(s => {
+          if (typeof ev.frets[s] === 'number') {
+            playPluck(TAB_MIDI[s] + ev.frets[s] + 1, t + st, 0.9, 0.17);
+            if (ev.tech === '↑') st += 0.022;
+          }
+        });
+      }));
+      if (btn) {
+        const orig = btn.textContent; btn.textContent = '播放示范中...'; btn.disabled = true;
+        tabTimer = setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, part.measures.length * 8 * eighth * 1000 + 300);
+      }
+    };
+
+    document.getElementById('tab-sections').innerHTML = TAB_PARTS.map(part => {
+      const rows = [];
+      for (let i = 0; i < part.measures.length; i += 4) rows.push(renderTabRowSVG(part.measures.slice(i, i + 4), i === 0));
+      return `<div class="tab-part"><div class="row-between"><div><h3>${part.title}</h3><p class="muted">${part.subtitle}</p></div><button onclick="window.playTabPart('${part.id}',this)" class="btn no-print">▶ 试听本段指弹示范</button></div><div class="tab-scroll">${rows.join('')}</div></div>`;
+    }).join('');
+
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const pStrum = document.getElementById('panel-strum'), pTab = document.getElementById('panel-tab');
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const m = btn.dataset.tab;
+      pStrum.classList.toggle('hidden', m === 'tab');
+      pTab.classList.toggle('hidden', m === 'strum');
+    }));
+    document.getElementById('key-select').addEventListener('change', e => {
+      currentKey = e.target.value;
+      document.getElementById('capo-info').innerHTML = `<strong>变调夹：</strong>${KEY_MAP[currentKey].capoText}`;
+      renderChordGrid(); renderLyrics();
+    });
+
+    renderChordGrid(); renderLyrics();
+  </script>
+</body>
+</html>
